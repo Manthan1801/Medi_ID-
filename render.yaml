@@ -1,8 +1,9 @@
 services:
   - type: web
     name: medi-id-platform
+    plan: free
     runtime: docker
-    dockerfilePath: ./infra/Dockerfile.api
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
     envVars:

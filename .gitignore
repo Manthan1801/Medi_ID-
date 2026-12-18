@@ -23,6 +23,7 @@ ai-service/models_cache/
 *.db
 *.sqlite*
 *.pdf
+tools/
 drive-download-*/
 WhatsApp Image*
 *.log

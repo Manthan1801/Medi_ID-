@@ -1,0 +1,10 @@
+# Core AI / OCR Service dependencies (PP-OCRv4 ONNX Runtime + OpenCV)
+# For CUDA GPU acceleration on ONNX Runtime, install `onnxruntime-gpu` instead of `onnxruntime`.
+# For full PaddlePaddle training/fine-tuning, install `paddlepaddle-gpu` (or `paddlepaddle`) + `paddleocr`.
+rapidocr-onnxruntime>=1.4.0
+google-genai>=3.8.0
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20

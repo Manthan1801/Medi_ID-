@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.*
+*.db
+*.sqlite*
+frontend/node_modules
+frontend/dist
+backend/storage_private
+drive-download-*
+WhatsApp Image*
+*.pdf
+*.log

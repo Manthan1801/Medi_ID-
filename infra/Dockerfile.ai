@@ -1,0 +1,12 @@
+# Supports both GPU (build with --build-arg USE_GPU=true) and CPU-only hosts
+FROM python:3.12-slim
+ARG USE_GPU=false
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+COPY ai-service/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt && \
+    if [ "$USE_GPU" = "true" ]; then pip install --no-cache-dir onnxruntime-gpu; fi
+COPY ai-service .
+ENV MEDI_ID_DEVICE=auto
+EXPOSE 8001
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
